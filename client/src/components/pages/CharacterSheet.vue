@@ -63,6 +63,7 @@ main#character-sheet(v-if='!loading', v-touch:swipe.left='swipeLeft', v-touch:sw
   )
   character-sheet-delete-section(
     :class='{ "section-hidden": sectionNames[openSection] !== "delete" }',
+    :character-name='character.name.trim()',
     @confirm-delete='confirmDeleteCharacter'
   )
 character-sheet-sidebar(
