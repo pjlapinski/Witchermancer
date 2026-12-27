@@ -3,6 +3,7 @@
 public record Weapon(
     string Name,
     string Type,
+    bool IsRanged,
     int Accuracy,
     DieRoll Damage,
     int Reliability,

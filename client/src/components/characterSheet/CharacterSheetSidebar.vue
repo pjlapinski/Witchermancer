@@ -36,7 +36,7 @@ aside#character-sheet-sidebar(:class='{ "character-sheet-sidebar-hidden": !open 
         v-model='field.value'
         @blur='$emit("edited", item.fields)'
       )
-      input.sidebar-input(
+      input(
         v-if='field.input === "Checkbox" && open',
         type='checkbox'
         v-model='field.value'

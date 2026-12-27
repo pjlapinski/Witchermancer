@@ -124,6 +124,11 @@ const openWeaponSidebar = (idx: number) => {
         value: weapon.name,
       },
       {
+        displayName: t('character.weapon.isRanged'),
+        input: 'Checkbox',
+        value: weapon.isRanged
+      },
+      {
         displayName: t('character.weapon.damageType'),
         input: 'Text',
         value: weapon.type,
@@ -211,23 +216,24 @@ const openWeaponSidebar = (idx: number) => {
       const weapons = [...props.character.weapons]
       weapons[idx] = {
         name: fields[0].value as string,
-        type: fields[1].value as string,
-        accuracy: fields[2].value as number,
+        isRanged: fields[1].value as boolean,
+        type: fields[2].value as string,
+        accuracy: fields[3].value as number,
         damage: {
-          diceAmount: fields[3].value as number,
+          diceAmount: fields[4].value as number,
           diceType: 6,
-          modifier: fields[4].value as number,
+          modifier: fields[5].value as number,
         },
-        reliability: fields[6].value as number,
-        range: fields[7].value as string,
-        effect: fields[8].value as string,
-        concealment: fields[9].value as Concealment,
+        reliability: fields[7].value as number,
+        range: fields[8].value as string,
+        effect: fields[9].value as string,
+        concealment: fields[10].value as Concealment,
         enhancements: {
-          available: fields[10].value as number,
-          inserted: fields[11].value as string,
+          available: fields[11].value as number,
+          inserted: fields[12].value as string,
         },
-        weight: fields[12].value as number,
-        notes: fields[13].value as string,
+        weight: fields[13].value as number,
+        notes: fields[14].value as string,
       }
       const modifiers = { ...props.character.modifiers }
       modifiers[damageMod] = fields[5].value as number

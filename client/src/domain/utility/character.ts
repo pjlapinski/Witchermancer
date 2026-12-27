@@ -217,9 +217,7 @@ export const getCarriedWeight = (character: Character) =>
   (character.armor.torso?.weight ?? 0) +
   (character.armor.shield?.weight ?? 0)
 export const getBonusMeleeDamage = (character: Character) =>
-  Math.ceil(getStatistic(character, 'body') / 2) * 2 -
-  6 +
-  getModifier(character, damageMod)
+  Math.ceil(getStatistic(character, 'body') / 2) * 2 - 6 + getModifier(character, damageMod)
 export const getPunchDamage = (character: Character): DieRoll => ({
   diceAmount: 1,
   diceType: 6,
@@ -235,7 +233,7 @@ export const getWeaponDamage = (character: Character, idx: number): DieRoll => {
   return {
     diceAmount: weapon.damage.diceAmount,
     diceType: weapon.damage.diceType,
-    modifier: weapon.damage.modifier + getBonusMeleeDamage(character),
+    modifier: weapon.damage.modifier + (weapon.isRanged ? 0 : getBonusMeleeDamage(character)),
   }
 }
 export const getStoppingPower = (character: Character, section: ArmorSection) =>

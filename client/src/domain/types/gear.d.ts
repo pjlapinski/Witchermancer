@@ -13,6 +13,7 @@ export type Concealment = 'Tiny' | 'Small' | 'Large' | 'CantHide'
 export type Weapon = {
     name: string
     type: string
+    isRanged: boolean
     accuracy: number
     damage: DieRoll
     reliability: number
